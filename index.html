@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>استراتيجية النمو الرقمي وتحسين الإيرادات (6 أشهر) | بحر الحاسبات × KAAF Group</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Cairo & IBM Plex Sans Arabic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome 6 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        kaaf: {
+                            blue: '#0A4C86',
+                            blueLight: '#1C75C8',
+                            blueDeep: '#05233E',
+                            green: '#00875A',
+                            greenLight: '#00B377',
+                            greenDeep: '#023824',
+                            gold: '#D4AF37',
+                            goldLight: '#F5DE88',
+                            amber: '#F59E0B',
+                            cyan: '#06B6D4',
+                            cyanLight: '#67E8F9',
+                            purple: '#7C3AED',
+                            purpleLight: '#A78BFA',
+                            dark: '#030812',
+                            darkSlate: '#081220',
+                            cardBg: '#0B1A2E',
+                            border: '#1B314B'
+                        }
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        ibm: ['IBM Plex Sans Arabic', 'sans-serif']
+                    },
+                    boxShadow: {
+                        'glow-blue': '0 0 40px -10px rgba(10, 76, 134, 0.75)',
+                        'glow-cyan': '0 0 40px -10px rgba(6, 182, 212, 0.7)',
+                        'glow-gold': '0 0 40px -10px rgba(212, 175, 55, 0.65)',
+                        'web-card': '0 20px 40px -15px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.08)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', 'IBM Plex Sans Arabic', sans-serif;
+            background-color: #030812;
+            color: #E2E8F0;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #030812; }
+        ::-webkit-scrollbar-thumb { background: #1B314B; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #06B6D4; }
+
+        #interactive-bg-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.85;
+        }
+
+        .kaaf-colorful-ribbon {
+            background: linear-gradient(90deg, #0A4C86 0%, #06B6D4 25%, #00B377 50%, #D4AF37 75%, #7C3AED 100%);
+            height: 4px;
+        }
+
+        h1, h2, h3, h4 {
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.72);
+        }
+
+        .web-card-blue {
+            background: linear-gradient(135deg, rgba(10, 32, 60, 0.86) 0%, rgba(4, 15, 30, 0.96) 100%);
+            border: 1px solid rgba(28, 117, 200, 0.4);
+            backdrop-filter: blur(14px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .web-card-blue:hover {
+            border-color: rgba(6, 182, 212, 0.85);
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px -10px rgba(10, 76, 134, 0.55);
+        }
+
+        .web-card-cyan {
+            background: linear-gradient(135deg, rgba(8, 38, 52, 0.86) 0%, rgba(4, 18, 28, 0.96) 100%);
+            border: 1px solid rgba(6, 182, 212, 0.4);
+            backdrop-filter: blur(14px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .web-card-cyan:hover {
+            border-color: rgba(103, 232, 249, 0.85);
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px -10px rgba(6, 182, 212, 0.5);
+        }
+
+        .web-card-gold {
+            background: linear-gradient(135deg, rgba(34, 26, 9, 0.88) 0%, rgba(15, 11, 4, 0.96) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            backdrop-filter: blur(16px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .web-card-gold:hover {
+            border-color: rgba(212, 175, 55, 0.9);
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px -10px rgba(212, 175, 55, 0.45);
+        }
+
+        .web-card-green {
+            background: linear-gradient(135deg, rgba(6, 42, 30, 0.88) 0%, rgba(3, 18, 13, 0.96) 100%);
+            border: 1px solid rgba(0, 179, 119, 0.38);
+            backdrop-filter: blur(14px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .web-card-green:hover {
+            border-color: rgba(0, 179, 119, 0.85);
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px -10px rgba(0, 135, 90, 0.5);
+        }
+
+        .web-card-purple {
+            background: linear-gradient(135deg, rgba(28, 18, 52, 0.86) 0%, rgba(12, 8, 26, 0.96) 100%);
+            border: 1px solid rgba(124, 58, 237, 0.4);
+            backdrop-filter: blur(14px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .web-card-purple:hover {
+            border-color: rgba(167, 139, 250, 0.85);
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px -10px rgba(124, 58, 237, 0.5);
+        }
+
+        .web-card-light {
+            background: linear-gradient(135deg, rgba(248, 250, 252, 0.98) 0%, rgba(241, 245, 249, 0.96) 100%);
+            border: 1px solid rgba(6, 182, 212, 0.45);
+            color: #0F172A;
+        }
+        .web-card-light h2, .web-card-light h3, .web-card-light h4 {
+            text-shadow: none;
+        }
+
+        @keyframes float-alive-left {
+            0%, 100% { transform: translateY(0px) rotate(0deg); box-shadow: 0 10px 25px -5px rgba(6, 182, 212, 0.6), 0 0 20px rgba(212, 175, 55, 0.4); }
+            50% { transform: translateY(-9px) rotate(1deg); box-shadow: 0 20px 35px -5px rgba(6, 182, 212, 0.85), 0 0 32px rgba(212, 175, 55, 0.65); }
+        }
+        @keyframes float-alive-right {
+            0%, 100% { transform: translateY(0px) scale(1); box-shadow: 0 10px 25px -5px rgba(37, 211, 102, 0.5), 0 0 20px rgba(37, 211, 102, 0.4); }
+            50% { transform: translateY(-9px) scale(1.04); box-shadow: 0 20px 35px -5px rgba(37, 211, 102, 0.8), 0 0 32px rgba(37, 211, 102, 0.65); }
+        }
+        .animate-floating-kaaf { animation: float-alive-left 4s ease-in-out infinite; }
+        .animate-floating-whatsapp { animation: float-alive-right 4s ease-in-out infinite 0.7s; }
+
+        .nav-link { position: relative; transition: color 0.2s; }
+        .nav-link::after {
+            content: ''; position: absolute; bottom: -6px; right: 0;
+            width: 0; height: 2px; background: #06B6D4; transition: width 0.3s ease;
+        }
+        .nav-link:hover::after { width: 100%; }
+    </style>
+</head>
+<body class="antialiased selection:bg-kaaf-cyan selection:text-slate-950">
+
+    <!-- INTERACTIVE CANVAS -->
+    <canvas id="interactive-bg-canvas"></canvas>
+
+    <!-- Top Accent Ribbon -->
+    <div class="kaaf-colorful-ribbon fixed top-0 left-0 right-0 z-50"></div>
+
+    <!-- TOP NAVIGATION BAR -->
+    <header id="top-nav" class="sticky top-1 z-50 bg-kaaf-dark/90 backdrop-blur-xl border-b border-kaaf-border/70 px-4 lg:px-10 py-3.5 transition-all">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <a href="#slide-01" class="flex items-center gap-3.5 group">
+                <div class="w-11 h-11 rounded-2xl overflow-hidden border border-kaaf-cyan/60 p-0.5 bg-black shrink-0 shadow-glow-cyan transition-transform group-hover:scale-105">
+                    <img src="https://i.ibb.co/qKTyhpv/Whats-App-Image-2026-08-26-at-11-29-58.jpg" alt="KAAF Group Logo" class="w-full h-full object-cover rounded-xl">
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-base font-black text-white tracking-wide font-ibm">KAAF <span class="text-kaaf-cyanLight">GROUP</span></span>
+                        <span class="px-2 py-0.5 rounded-full bg-kaaf-blue/45 text-kaaf-cyanLight text-[10px] font-extrabold border border-kaaf-cyan/40">6-Month Growth Plan</span>
+                    </div>
+                    <p class="text-[11px] text-gray-400 font-medium">E-Commerce Growth • Hardware &amp; Gaming PCs • KSA</p>
+                </div>
+            </a>
+
+            <nav class="hidden xl:flex items-center gap-3 text-xs font-bold text-gray-300">
+                <a href="#slide-02" class="nav-link hover:text-white">التقييم والمنافسة</a>
+                <a href="#slide-04" class="nav-link hover:text-white">الرؤية</a>
+                <a href="#slide-05" class="nav-link hover:text-white">السوشيال والمحتوى</a>
+                <a href="#slide-08" class="nav-link hover:text-white">الإعلانات والتتبع</a>
+                <a href="#slide-11" class="nav-link hover:text-white">SEO &amp; GEO</a>
+                <a href="#slide-14" class="nav-link hover:text-white">CRO والربحية</a>
+                <a href="#slide-17" class="nav-link hover:text-white">خطة 6 أشهر</a>
+                <a href="#slide-21" class="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-kaaf-blueLight to-kaaf-cyan text-white font-black hover:brightness-110 shadow-sm transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-chart-pie text-xs"></i>
+                    <span>KPIs والنمذجة المالية</span>
+                </a>
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <div class="hidden sm:flex flex-col text-left font-ibm border-l border-kaaf-border/80 pl-3">
+                    <span class="text-[10px] text-kaaf-cyanLight font-bold uppercase">PREPARED FOR GM</span>
+                    <span class="text-xs font-black text-white">أ. عبدالله باواكد • بحر الحاسبات</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- FLOATING KAAF LOGO BUTTON (BOTTOM LEFT) -->
+    <aside id="floating-kaaf-btn" class="fixed bottom-6 left-6 z-50">
+        <a href="https://kaafmarketing.sa/" target="_blank" rel="noopener" title="KAAF Group | الموقع الرسمي" class="block w-14 h-14 rounded-full overflow-hidden border-2 border-kaaf-cyanLight/85 p-0.5 bg-black/90 animate-floating-kaaf transition-transform hover:scale-115 active:scale-95 group backdrop-blur-md">
+            <img src="https://i.ibb.co/qKTyhpv/Whats-App-Image-2026-08-26-at-11-29-58.jpg" alt="KAAF Group Logo" class="w-full h-full object-cover rounded-full">
+        </a>
+    </aside>
+
+    <!-- FLOATING WHATSAPP BUTTON (BOTTOM RIGHT) -->
+    <aside id="floating-wa-btn" class="fixed bottom-6 right-6 z-50">
+        <a href="https://wa.me/966579534107?text=السلام%20عليكم،%20أرغب%20في%20مناقشة%20استراتيجية%20النمو%20الرقمي%20لـ%206%20أشهر%20لمتجر%20بحر%20الحاسبات%20مع%20KAAF%20Group" target="_blank" rel="noopener" title="تواصل مباشر عبر واتساب (+966 57 953 4107)" class="w-14 h-14 rounded-full bg-[#25D366] text-white flex items-center justify-center border-2 border-emerald-200/80 animate-floating-whatsapp transition-transform hover:scale-115 active:scale-95 group shadow-lg">
+            <i class="fa-brands fa-whatsapp text-3xl"></i>
+        </a>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-20">
+
+        <!-- ========================================================================= -->
+        <!-- SLIDE 01 — EXECUTIVE COVER                                                -->
+        <!-- ========================================================================= -->
+        <section id="slide-01" class="relative rounded-[32px] overflow-hidden p-8 sm:p-14 lg:p-16 web-card-blue text-white backdrop-blur-lg shadow-glow-blue">
+            <div class="kaaf-colorful-ribbon absolute top-0 left-0 right-0"></div>
+
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-black/60 border border-kaaf-cyan/50 text-kaaf-cyanLight text-xs font-bold font-ibm tracking-wide">
+                        <i class="fa-solid fa-microchip text-kaaf-cyanLight"></i>
+                        <span>6-Month Strategic Digital Growth &amp; Revenue Optimization Plan</span>
+                    </div>
+
+                    <div class="space-y-3">
+                        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-white leading-tight tracking-tight">
+                            KAAF GROUP × بحر الحاسبات
+                            <span class="block text-xl sm:text-3xl text-transparent bg-clip-text bg-gradient-to-l from-kaaf-cyanLight via-white to-kaaf-goldLight font-cairo mt-3">
+                                استراتيجية النمو الرقمي والاستحواذ وتعظيم الإيرادات (6 أشهر)
+                            </span>
+                        </h1>
+                        <p class="text-base sm:text-xl font-bold text-cyan-100/95 font-cairo pt-1">
+                            مقدمة إلى <span class="text-kaaf-goldLight">الأستاذ عبدالله باواكد</span> – المدير العام لمتجر <span class="text-white underline decoration-kaaf-cyan/70">بحر الحاسبات (Bahr Al-Hasabat | pcsea.net)</span>
+                        </p>
+                    </div>
+
+                    <p class="text-sm sm:text-base text-gray-200 leading-relaxed max-w-2xl">
+                        خطة استشارية تنفيذية تهدف إلى نقل <strong class="text-white">بحر الحاسبات</strong> من متجر كمبيوتر محلي ذي حضور ميداني قوي إلى <strong class="text-kaaf-cyanLight">علامة تقنية رقمية رائدة في المملكة</strong>، عبر بناء منظومة متكاملة تربط السوشيال ميديا، الإعلانات الممولة، محركات البحث والذكاء الاصطناعي (SEO &amp; GEO)، وتحسين معدل التحويل (CRO) بالربحية الفعلية.
+                    </p>
+
+                    <div class="pt-2 grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        <div class="p-3.5 rounded-2xl bg-black/60 border border-kaaf-cyan/35 text-center">
+                            <i class="fa-solid fa-trophy text-kaaf-gold mb-1 block text-lg"></i>
+                            <span class="text-xs font-black text-white block">Brand Authority</span>
+                            <span class="text-[10px] text-gray-400">مرجعية تقنية موثوقة</span>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-black/60 border border-kaaf-blueLight/40 text-center">
+                            <i class="fa-solid fa-bullseye text-kaaf-cyanLight mb-1 block text-lg"></i>
+                            <span class="text-xs font-black text-white block">Paid &amp; Attribution</span>
+                            <span class="text-[10px] text-gray-400">استحواذ عالي الربحية</span>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-black/60 border border-kaaf-greenLight/35 text-center">
+                            <i class="fa-solid fa-magnifying-glass-chart text-kaaf-greenLight mb-1 block text-lg"></i>
+                            <span class="text-xs font-black text-white block">SEO &amp; GEO</span>
+                            <span class="text-[10px] text-gray-400">تصدر البحث والذكاء الاصطناعي</span>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-black/60 border border-kaaf-gold/35 text-center">
+                            <i class="fa-solid fa-sack-dollar text-kaaf-goldLight mb-1 block text-lg"></i>
+                            <span class="text-xs font-black text-white block">CRO &amp; AOV</span>
+                            <span class="text-[10px] text-gray-400">رفع قيمة الطلب والولاء</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Gaming PC & Hardware Visual -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-3xl overflow-hidden border-2 border-kaaf-cyan/50 shadow-2xl bg-kaaf-cardBg">
+                        <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=1000&q=80" onerror="this.src='https://placehold.co/800x600/05233E/67E8F9?text=Bahr+Al-Hasabat+x+KAAF+Group'" alt="تجميعات Gaming PCs والهاردوير الاحترافي" class="w-full h-72 sm:h-80 object-cover">
+                        <div class="p-5 bg-gradient-to-t from-black via-kaaf-darkSlate/95 to-transparent space-y-2">
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-kaaf-cyanLight font-black">We Don't Just Generate Traffic.</span>
+                                <span class="text-kaaf-goldLight font-mono font-bold">pcsea.net</span>
+                            </div>
+                            <p class="text-xs text-gray-200 leading-relaxed">
+                                We Build Revenue-Driven Digital Growth — منظومة نمو رقمية تحوّل الأصول التجارية والميدانية لبحر الحاسبات إلى مبيعات مستدامة.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SLIDE 02 — SECTION 1: EXECUTIVE BUSINESS ASSESSMENT                       -->
+        <!-- ========================================================================= -->
+        <section id="slide-02" class="space-y-6">
+            <div class="flex items-center justify-between border-b border-kaaf-border/60 pb-3">
+                <div class="flex items-center gap-3">
+                    <span class="px-3 py-1 rounded-full bg-kaaf-cyan/30 text-kaaf-cyanLight font-black text-xs border border-kaaf-cyan/50">القسم 01 • شريحة 02</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white tracking-wide">القراءة التنفيذية لوضع بحر الحاسبات (Executive Assessment)</h2>
+                </div>
+                <span class="text-xs text-kaaf-cyanLight font-bold hidden sm:inline">Current State &amp; Opportunity Gap</span>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-kaaf-gold/15 border border-kaaf-gold/45 text-xs sm:text-sm text-gray-100 leading-relaxed">
+                <strong class="text-kaaf-goldLight">الحقيقة الاستراتيجية الأساسية:</strong> بحر الحاسبات (<span class="font-mono text-white">pcsea.net</span>) لا يبدأ من الصفر؛ بل يمتلك نشاطاً تجارياً حقيقياً، ومعرضاً ميدانياً مميزاً في جدة (شارع خالد بن الوليد)، وتخصصاً دقيقاً في الهاردوير وتجميعات الألعاب، لكنه لم يستثمر هذه المقومات بالقدر الكافي رقمياً لتوسيع حصته السوقية على مستوى المملكة.
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 text-xs">
+                <!-- 1. Current Situation -->
+                <div class="web-card-blue p-6 rounded-3xl space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-kaaf-cyanLight font-mono font-bold">01 • الوضع الحالي</span>
+                        <i class="fa-solid fa-store text-kaaf-cyanLight text-lg"></i>
+                    </div>
+                    <h3 class="text-base font-black text-white">حضور ميداني قوي مقابل استثمار رقمي محدود</h3>
+                    <p class="text-gray-300 leading-relaxed">
+                        اعتماد أكبر على المبيعات المباشرة في المعرض والعملاء الحاليين، مع الحاجة لإعادة تفعيل وتطوير المتجر الإلكتروني (<span class="font-mono">pcsea.net</span>) وربطه بمنظومة تسويق واستحواذ رقمية متكاملة.
+                    </p>
+                </div>
+
+                <!-- 2. Strengths -->
+                <div class="web-card-green p-6 rounded-3xl space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-kaaf-greenLight font-mono font-bold">02 • نقاط القوة التجارية</span>
+                        <i class="fa-solid fa-shield-halved text-kaaf-greenLight text-lg"></i>
+                    </div>
+                    <h3 class="text-base font-black text-white">أصول ميدانية وخبرة فنية فعلية</h3>
+                    <p class="text-gray-300 leading-relaxed">
+                        موقع جغرافي معروف لجمهور الكمبيوتر في جدة، توفر قطع هاردوير أصلية، خبرة فنية في التجميع والصيانة والتركيب، وإمكانية تقديم استشارة حقيقية للعميل.
+                    </p>
+                </div>
+
+                <!-- 3. Digital Bottlenecks -->
+                <div class="web-card-gold p-6 rounded-3xl space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-kaaf-goldLight font-mono font-bold">03 • معوقات النمو الرقمي</span>
+                        <i class="fa-solid fa-triangle-exclamation text-kaaf-gold text-lg"></i>
+                    </div>
+                    <h3 class="text-base font-black text-white">فجوة بين قوة المعرض والواجهة الرقمية</h3>
+                    <p class="text-gray-300 leading-relaxed">
+                        عدم توحيد تجربة التصفح والشراء عبر الموقع، محدودية المحتوى التقني المقارن، وضعف التغطية الإعلانية والبحثية (SEO &amp; GEO) للكلمات ذات النية الشرائية العالية.
+                    </p>
+                </div>
+
+                <!-- 4. Competitive Gap -->
+                <div class="web-card-cyan p-6 rounded-3xl space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-kaaf-cyanLight font-mono font-bold">04 • الفجوة التنافسية</span>
+                        <i class="fa-solid fa-scale-unbalanced text-kaaf-cyanLight text-lg"></i>
+                    </div>
+                    <h3 class="text-base font-black text-white">سباق التحول الرقمي وتجربة الشراء</h3>
+                    <p class="text-gray-300 leading-relaxed">
+                        المنافسون يستحوذون على الباحثين عبر Google ومقاطع TikTok وYouTube Shorts قبل أن يصل العميل لمرحلة زيارة المعرض، مما يمنحهم أفضلية الانطباع الأول.
+                    </p>
+                </div>
+
+                <!-- 5. Untapped Opportunities -->
+                <div class="web-card-purple p-6 rounded-3xl space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-kaaf-purpleLight font-mono font-bold">05 • الفرص غير المستغلة</span>
+                        <i class="fa-solid fa-gem text-kaaf-purpleLight text-lg"></i>
+                    </div>
+                    <h3 class="text-base font-black text-white">التوسع لكل مناطق المملكة ورفع AOV</h3>
+                    <p class="text-gray-300 leading-relaxed">
+                        استثمار خبرة فريق المعرض في محتوى تعليمي ومقارنات تقنية حقيقية، وإطلاق باقات تجميعات وترقيات مدروسة، وتفعيل الشحن السريع وخدمة الاستلام من الفرع.
+                    </p>
+                </div>
+
+                <!-- 6. Risks of Inaction -->
+                <div class="web-card-gold p-6 rounded-3xl space-y-2.5 border-rose-500/40">
+                    <div class="flex items-center justify-between">
+                        <span class="text-rose-300 font-mono font-bold">06 • مخاطر استمرار الوضع الحالي</span>
+                        <i class="fa-solid fa-arrow-trend-down text-rose-400 text-lg"></i>
+                    </div>
+                    <h3 class="text-base font-black text-white">تآكل الحصة السوقية وارتفاع تكلفة الاستحواذ</h3>
+                    <p class="text-gray-300 leading-relaxed">
+                        تراجع اكتشاف المتجر من الجيل الجديد من اللاعبين وصناع المحتوى، وانحصار المبيعات في النطاق الجغرافي الضيق، وترك المجال الرقمي للمنافسين.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SLIDE 03 — COMPETITIVE BENCHMARKING MATRIX                                -->
+        <!-- ========================================================================= -->
+        <section id="slide-03" class="space-y-6">
+            <div class="flex items-center justify-between border-b border-kaaf-border/60 pb-3">
+                <div class="flex items-center gap-3">
+                    <span class="px-3 py-1 rounded-full bg-kaaf-cyan/30 text-kaaf-cyanLight font-black text-xs border border-kaaf-cyan/50">القسم 01 • شريحة 03</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white tracking-wide">التحليل التنافسي وكيفية اقتناص الفجوات السوقية</h2>
+                </div>
+                <span class="text-xs text-kaaf-cyanLight font-bold hidden sm:inline">Competitive Positioning</span>
+            </div>
+
+            <div class="web-card-light p-6 sm:p-8 rounded-3xl space-y-5 shadow-web-card">
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                    بدلاً من الدخول في حرب أسعار تُضعف الهوامش، ندرس نماذج المنافسين المرجعيين (<strong class="text-slate-900">PC Palace, Silicon Valley, Infiniarc, PC Doctor, Softland</strong>) لاستثمار نقاط ضعفهم وبناء ميزة تنافسية مستدامة لبحر الحاسبات:
+                </p>
+
+                <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                    <table class="w-full text-right text-xs">
+                        <thead class="bg-slate-900 text-white font-bold">
+                            <tr>
+                                <th class="p-3.5">المنافس المرجعي</th>
+                                <th class="p-3.5">نموذج التمركز الظاهر</th>
+                                <th class="p-3.5">نقاط الضعف / الفجوات المتاحة</th>
+                                <th class="p-3.5 bg-kaaf-blueDeep text-kaaf-cyanLight">كيف يتفوق بحر الحاسبات؟</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 bg-white text-slate-700">
+                            <tr>
+                                <td class="p-3.5 font-black text-slate-900">Infiniarc</td>
+                                <td class="p-3.5">تركيز قوي على التجميعات الجاهزة والتسويق البصري للاعبين.</td>
+                                <td class="p-3.5">اعتماد أكبر على القوالب الجاهزة ومحدودية التخصيص الميداني الفوري في جدة.</td>
+                                <td class="p-3.5 font-bold text-sky-950 bg-sky-50/70">الجمع بين التجميع المخصص حسب ميزانية العميل، والاستشارة المباشرة، والاستلام الفوري أو الشحن السريع.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3.5 font-black text-slate-900">PC Palace</td>
+                                <td class="p-3.5">حضور قوي في قطع الهاردوير والمكونات المتنوعة.</td>
+                                <td class="p-3.5">تجربة اختيار وتوافق القطع قد تبدو معقدة للمشتري غير الخبير.</td>
+                                <td class="p-3.5 font-bold text-sky-950 bg-sky-50/70">تبسيط قرار الشراء عبر محتوى مقارن وباقات متوافقة تقنياً ومسار استشارة سريع عبر واتساب.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3.5 font-black text-slate-900">Silicon Valley</td>
+                                <td class="p-3.5">متجر متخصص في مكونات الكمبيوتر والأجهزة الاحترافية.</td>
+                                <td class="p-3.5">محدودية المحتوى التفاعلي القصير (Reels / TikTok) الذي يبني علاقة شخصية مع الجمهور.</td>
+                                <td class="p-3.5 font-bold text-sky-950 bg-sky-50/70">إظهار الوجه الحقيقي للفريق والمعرض واختبارات الأداء الفعلية لبناء ثقة بشرية عالية.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3.5 font-black text-slate-900">PC Doctor &amp; Softland</td>
+                                <td class="p-3.5">تغطية قطاع الصيانة وقطع الكمبيوتر والحلول المكتبية والتقنية.</td>
+                                <td class="p-3.5">تشتت الرسالة بين الصيانة العامة وتجميعات الألعاب المتقدمة أو ضعف الواجهة الرقمية الحديثة.</td>
+                                <td class="p-3.5 font-bold text-sky-950 bg-sky-50/70">هوية رقمية متخصصة تخاطب كل شريحة بلغتها (اللاعبين، المصممين، محطات العمل، ومشتري القطع).</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SLIDE 04 — SECTION 2: THE STRATEGIC GROWTH VISION                         -->
+        <!-- ========================================================================= -->
+        <section id="slide-04" class="space-y-6">
+            <div class="flex items-center justify-between border-b border-kaaf-border/60 pb-3">
+                <div class="flex items-center gap-3">
+                    <span class="px-3 py-1 rounded-full bg-kaaf-gold/30 text-kaaf-gold font-black text-xs border border-kaaf-gold/50">القسم 02 • شريحة 04</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white tracking-wide">الرؤية الاستراتيجية لـ 6 أشهر (The Strategic Growth Vision)</h2>
+                </div>
+                <span class="text-xs text-kaaf-gold font-bold hidden sm:inline">5-Pillar Revenue Engine</span>
+            </div>
+
+            <div class="web-card-blue p-6 sm:p-8 rounded-3xl space-y-6">
+                <div class="text-center max-w-3xl mx-auto space-y-2">
+                    <span class="px-3.5 py-1 rounded-full bg-kaaf-cyan/25 border border-kaaf-cyan/45 text-kaaf-cyanLight font-ibm font-bold text-xs">
+                        From Local Computer Retailer to a Strong Digital Technology Brand
+                    </span>
+                    <h3 class="text-xl sm:text-2xl font-black text-white">خمسة محاور مترابطة تعمل كمنظومة واحدة لتوليد الإيرادات</h3>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 text-xs">
+                    <div class="p-5 rounded-2xl bg-black/65 border border-kaaf-cyan/40 space-y-2">
+                        <span class="text-kaaf-cyanLight font-mono font-bold block">01 • Brand Authority</span>
+                        <h4 class="font-black text-white text-sm">بناء علامة تقنية موثوقة</h4>
+                        <p class="text-gray-300">تحويل خبرة الفريق إلى مرجع تقني يقلل تردد المشتري ويرفع معدل التحويل.</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-black/65 border border-kaaf-blueLight/45 space-y-2">
+                        <span class="text-kaaf-cyanLight font-mono font-bold block">02 • Customer Acquisition</span>
+                        <h4 class="font-black text-white text-sm">استقطاب عملاء ذوي نية شرائية</h4>
+                        <p class="text-gray-300">حملات دقيقة تستهدف الباحثين عن تجميعات وقطع هاردوير في جدة والمملكة.</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-black/65 border border-kaaf-gold/45 space-y-2">
+                        <span class="text-kaaf-goldLight font-mono font-bold block">03 • Revenue Growth</span>
+                        <h4 class="font-black text-white text-sm">زيادة المبيعات ومتوسط الطلب</h4>
+                        <p class="text-gray-300">رفع AOV عبر الباقات المتكاملة والبيع التكميلي وتبسيط رحلة الشراء.</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-black/65 border border-kaaf-greenLight/45 space-y-2">
+                        <span class="text-kaaf-greenLight font-mono font-bold block">04 • Search &amp; AI Visibility</span>
+                        <h4 class="font-black text-white text-sm">الظهور في البحث والذكاء الاصطناعي</h4>
+                        <p class="text-gray-300">بناء تدفق زيارات مجانية عالية الجودة عبر SEO وGEO يقلل الاعتماد الكلي على الإعلانات.</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-black/65 border border-kaaf-purpleLight/45 space-y-2">
+                        <span class="text-kaaf-purpleLight font-mono font-bold block">05 • Customer Retention</span>
+                        <h4 class="font-black text-white text-sm">تحويل المشترين لعملاء دائمين</h4>
+                        <p class="text-gray-300">حملات ترقية الأجهزة والملحقات وإعادة الشراء لتعظيم القيمة الدائمة للعميل (LTV).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SLIDES 05, 06 & 07 — SECTION 3: SOCIAL MEDIA & CONTENT ARCHITECTURE       -->
+        <!-- ========================================================================= -->
+        <section id="slide-05" class="space-y-8">
+            <div class="flex items-center justify-between border-b border-kaaf-border/60 pb-3">
+                <div class="flex items-center gap-3">
+                    <span class="px-3 py-1 rounded-full bg-kaaf-purple/35 text-kaaf-purpleLight font-black text-xs border border-kaaf-purple/50">القسم 03 • شرائح 05 – 07</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white tracking-wide">استراتيجية السوشيال ميديا والمحتوى التقني (Social &amp; Content Engine)</h2>
+                </div>
+                <span class="text-xs text-kaaf-purpleLight font-bold hidden sm:inline">8 Personas • 9 Pillars • 5 Channels</span>
+            </div>
+
+            <!-- Slide 05: 8 Target Audience Segments -->
+            <div class="web-card-blue p-6 sm:p-8 rounded-3xl space-y-4">
+                <h3 class="text-lg font-black text-white border-b border-white/10 pb-3">أولاً: تقسيم الجمهور المستهدف (8 شرائح شرائية متخصصة)</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 text-xs">
+                    <div class="p-4 rounded-2xl bg-black/60 border border-white/10 space-y-1">
+                        <strong class="text-kaaf-cyanLight block">1. Gaming Enthusiasts</strong>
+                        <span class="text-gray-400 block">الاحتياج: أداء مستقر ومعدل FPS مرتفع.</span>
+                        <span class="text-gray-200 block">المنتجات والرسالة: تجميعات ألعاب مختبرة بأداء حقيقي وتبريد مثالي.</span>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-black/60 border border-white/10 space-y-1">
+                        <strong class="text-kaaf-cyanLight block">2. PC Builders</strong>
+                        <span class="text-gray-400 block">الاحتياج: توافق القطع وتوفر أحدث الأجيال.</span>
+                        <span class="text-gray-200 block">المنتجات والرسالة: معالجات، لوحات أم، صناديق ومزودات طاقة أصلية بضمان موثوق.</span>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-black/60 border border-white/10 space-y-1">
+                        <strong class="text-kaaf-greenLight block">3. Gamers Looking to Upgrade</strong>
+                        <span class="text-gray-400 block">الاحتياج: رفع الأداء دون تغيير الجهاز بالكامل.</span>
+                        <span class="text-gray-200 block">المنتجات والرسالة: ترقية كرت الشاشة، الرامات، أو SSD مع فحص التوافق.</span>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-black/60 border border-white/10 space-y-1">
+                        <strong class="text-kaaf-purpleLight block">4. Content Creators &amp; Streamers</strong>
+                        <span class="text-gray-400 block">الاحتياج: بث مباشر سلس وجودة صوت وصورة.</span>
+                        <span class="text-gray-200 block">المنتجات والرسالة: باقات البث المتكاملة، المايكروفونات، الإضاءة، والكاميرات.</span>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-black/60 border border-white/10 space-y-1">
+                        <strong class="text-kaaf-goldLight block">5. Designers &amp; Video Editors</strong>
+                        <span class="text-gray-400 block">الاحتياج: سرعة الرندر ودقة الألوان وسعة التخزين.</span>
+                        <span class="text-gray-200 block">المنتجات والرسالة: أجهزة عالية الأنوية والذاكرة وشاشات احترافية دقيقة الألوان.</span>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-black/60 border border-white/10 space-y-1">
+                        <strong class="text-kaaf-goldLight block">6. Professionals &amp; Workstations</strong>
+                        <span class="text-gray-400 block">الاحتياج: موثوقية عالية للبرمجة والهندسة والذكاء الاصطناعي.</span>
+                        <span class="text-gray-200 block">المنتجات والرسالة: محطات عمل مخصصة للأعمال الثقيلة مع دعم فني سريع.</span>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-black/60 border border-white/10 space-y-1">
+                        <strong class="text-kaaf-greenLight block">7. Students &amp; First-Time Buyers</strong>
+                        <span class="text-gray-400 block">الاحتياج: وضوح الاختيار وقيمة مقابل السعر.</span>
+                        <span class="text-gray-200 block">المنتجات والرسالة: تجميعات اقتصادية متوازنة للدراسة والألعاب مع توجيه سهل.</span>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-black/60 border border-white/10 space-y-1">
+                        <strong class="text-kaaf-cyanLight block">8. Specific Component Buyers</strong>
+                        <span class="text-gray-400 block">الاحتياج: قطعة محددة متوفرة فوراً بسعر عادل.</span>
+                        <span class="text-gray-200 block">المنتجات والرسالة: إظهار التوفر الفوري في جدة وخيارات الشحن والتوصيل السريع.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 06: 9 Content Pillars -->
+            <div class="web-card-cyan p-6 sm:p-8 rounded-3xl space-y-4">
+                <h3 class="text-lg font-black text-white border-b border-white/10 pb-3">ثانياً: أعمدة المحتوى الاستراتيجية (9 Content Pillars)</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 text-xs">
+                    <div class="p-3.5 rounded-2xl bg-black/60 border border-white/10">
+                        <strong class="text-kaaf-cyanLight block">1. Educational Content (المحتوى التعليمي)</strong>
+                        <span class="text-gray-300">شرح الفروقات بين المعالجات، كروت الشاشة، الرامات، ووحدات التخزين بلغة مبسطة.</span>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-black/60 border border-white/10">
+                        <strong class="text-kaaf-cyanLight block">2. Comparison Content (مقارنات القرار)</strong>
+                        <span class="text-gray-300">مقارنة القطع والفئات السعرية لمساعدة العميل على اختيار الأنسب لميزانيته.</span>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-black/60 border border-white/10">
+                        <strong class="text-kaaf-greenLight block">3. Gaming Performance (الأداء الفعلي)</strong>
+                        <span class="text-gray-300">عرض أداء التجميعات ومعدلات FPS في الألعاب بالاعتماد حصراً على اختبارات فعلية.</span>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-black/60 border border-white/10">
+                        <strong class="text-kaaf-goldLight block">4. Product Showcase (استعراض المنتجات)</strong>
+                        <span class="text-gray-300">تقديم القطع الجديدة والمواصفات الجوهرية وأبرز المزايا العملية بصورة احترافية.</span>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-black/60 border border-white/10">
+                        <strong class="text-kaaf-goldLight block">5. PC Build Ideas (أفكار التجميعات)</strong>
+                        <span class="text-gray-300">تجميعات مقترحة لفئات وميزانيات مختلفة (اقتصادية، متوسطة، احترافية).</span>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-black/60 border border-white/10">
+                        <strong class="text-kaaf-purpleLight block">6. Expert Recommendations (ترشيحات الخبراء)</strong>
+                        <span class="text-gray-300">ترشيحات فنية مبنية على نوع استخدام العميل وتجنب عنق الزجاجة (Bottleneck).</span>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-black/60 border border-white/10">
+                        <strong class="text-kaaf-greenLight block">7. Customer Experience (تجارب العملاء)</strong>
+                        <span class="text-gray-300">توثيق تجميعات العملاء وآرائهم بعد الاستلام والتشغيل لتعزيز المصداقية.</span>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-black/60 border border-white/10">
+                        <strong class="text-rose-300 block">8. Offers &amp; Conversion (العروض والتحويل)</strong>
+                        <span class="text-gray-300">محتوى بيعي مباشر يبرز الباقات المتاحة ويوجه العميل لصفحة الشراء أو الواتساب.</span>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-black/60 border border-white/10">
+                        <strong class="text-kaaf-cyanLight block">9. Behind The Store (كواليس المعرض)</strong>
+                        <span class="text-gray-300">إظهار المعرض في جدة، الفريق الفني، خطوات التجميع الاحترافي، وتجهيز الطلبات.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 07: Platform Strategy & Flexible Monthly Execution -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 text-xs">
+                <div class="lg:col-span-7 web-card-purple p-6 sm:p-7 rounded-3xl space-y-3">
+                    <h3 class="text-base font-black text-white border-b border-white/10 pb-2.5">ثالثاً: توزيع الأدوار بين المنصات وإعادة التوظيف الذكي</h3>
+                    <div class="space-y-2.5 text-gray-200">
+                        <div class="p-3 rounded-xl bg-black/55 border border-white/10"><strong class="text-pink-300">Instagram (أولوية):</strong> واجهة الهوية البصرية، Reels المقارنات والتجميعات، Carousels المواصفات، وHighlights الفئات والضمان.</div>
+                        <div class="p-3 rounded-xl bg-black/55 border border-white/10"><strong class="text-kaaf-cyanLight">TikTok (أولوية):</strong> محرك الانتشار والاكتشاف السريع عبر فيديوهات قصيرة ديناميكية (تجميعات، كواليس المعرض، نصائح سريعة).</div>
+                        <div class="p-3 rounded-xl bg-black/55 border border-white/10"><strong class="text-amber-300">Snapchat (أولوية محلية):</strong> تغطيات يومية عفوية للمعرض في جدة، وصول الشحنات الجديدة، وعروض سريعة لجمهور المنطقة.</div>
+                        <div class="p-3 rounded-xl bg-black/55 border border-white/10"><strong class="text-rose-400">YouTube Shorts:</strong> استثمار الفيديوهات التقنية واختبارات الأداء للوصول للباحثين في منظومة Google.</div>
+                        <div class="p-3 rounded-xl bg-black/55 border border-white/10"><strong class="text-gray-100">X (منصة مساندة):</strong> التحديثات السريعة، الرد على استفسارات المجتمع التقني، وإعلانات التوفر الفوري.</div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 web-card-gold p-6 sm:p-7 rounded-3xl space-y-3">
+                    <h3 class="text-base font-black text-white border-b border-white/10 pb-2.5">رابعاً: نموذج التنفيذ الشهري المرن (Monthly Cadence)</h3>
+                    <p class="text-gray-300 leading-relaxed">
+                        تُضبط الكميات الشهرية وفق الميزانية المعتمدة والموارد المتاحة دون افتراض وجود فريق تصوير داخلي لدى المتجر:
+                    </p>
+                    <ul class="space-y-2 text-gray-200">
+                        <li class="p-2.5 rounded-xl bg-black/55 flex justify-between"><span>فيديوهات قصيرة (Reels / TikTok / Shorts)</span><strong class="text-kaaf-goldLight font-mono">12 – 16 فيديو / شهر</strong></li>
+                        <li class="p-2.5 rounded-xl bg-black/55 flex justify-between"><span>تصاميم ومنشورات تعليمية وبيعية (Carousels/Posts)</span><strong class="text-kaaf-goldLight font-mono">12 – 16 منشور / شهر</strong></li>
+                        <li class="p-2.5 rounded-xl bg-black/55 flex justify-between"><span>زيارات تصوير وتغطية ميدانية داخل المعرض</span><strong class="text-kaaf-cyanLight font-mono">2 – 4 تغطيات / شهر</strong></li>
+                        <li class="p-2.5 rounded-xl bg-black/55 flex justify-between"><span>حملات عروض أسبوعية وموسمية وتفاعلية</span><strong class="text-kaaf-greenLight font-mono">مستمرة أسبوعياً</strong></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SLIDES 08, 09 & 10 — SECTION 4: PERFORMANCE MARKETING & PAID ADVERTISING   -->
+        <!-- ========================================================================= -->
+        <section id="slide-08" class="space-y-8">
+            <div class="flex items-center justify-between border-b border-kaaf-border/60 pb-3">
+                <div class="flex items-center gap-3">
+                    <span class="px-3 py-1 rounded-full bg-kaaf-blue/40 text-kaaf-cyanLight font-black text-xs border border-kaaf-cyan/50">القسم 04 • شرائح 08 – 10</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white tracking-wide">الأداء الإعلاني ومنظومة التتبع والربحية (Performance Marketing)</h2>
+                </div>
+                <span class="text-xs text-kaaf-cyanLight font-bold hidden sm:inline">Attribution &amp; Paid Media</span>
+            </div>
+
+            <!-- Slide 08: Tracking & Measurement Infrastructure -->
+            <div class="web-card-blue p-6 sm:p-8 rounded-3xl space-y-4">
+                <h3 class="text-lg font-black text-white border-b border-white/10 pb-3">1. البنية التحتية للتتبع والقياس ومنع ازدواجية المبيعات</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs">
+                    <div class="p-4 rounded-2xl bg-black/60 border border-kaaf-cyan/35 space-y-2">
+                        <strong class="text-kaaf-cyanLight text-sm block">أدوات الربط والتتبع المعتمدة:</strong>
+                        <p class="text-gray-200 leading-relaxed">
+                            ربط <span class="font-mono text-white">Meta Pixel + Conversions API (CAPI)</span>، و<span class="font-mono text-white">Google Analytics 4 (GA4)</span>، و<span class="font-mono text-white">Google Tag Manager (GTM)</span>، و<span class="font-mono text-white">Google Ads Conversion Tracking</span>، و<span class="font-mono text-white">TikTok Pixel</span> عند تفعيل القناة.
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-black/60 border border-kaaf-greenLight/35 space-y-2">
+                        <strong class="text-kaaf-greenLight text-sm block">أحداث التجارة الإلكترونية (Enhanced Ecommerce):</strong>
+                        <p class="text-gray-200 leading-relaxed">
+                            قياس دقيق لكل مرحلة: <span class="font-mono text-white">Product View → Add to Cart → Initiate Checkout → Purchase → Lead / WhatsApp Contact</span>، مع توحيد معرفات الطلبات (<span class="font-mono">Order ID Deduplication</span>) لمنع تكرار احتساب العملية الواحدة.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 09: Campaign Architecture -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 text-xs">
+                <div class="web-card-cyan p-6 rounded-3xl space-y-2.5">
+                    <i class="fa-brands fa-google text-kaaf-cyanLight text-2xl"></i>
+                    <h4 class="text-base font-black text-white">Google Search Ads</h4>
+                    <ul class="space-y-1.5 text-gray-300">
+                        <li>• كلمات البحث ذات النية الشرائية العالية.</li>
+                        <li>• البحث عن منتجات محددة (كروت شاشة، معالجات).</li>
+                        <li>• البحث عن تجميعات Gaming PCs.</li>
+                        <li>• البحث المحلي في جدة وقطع الهاردوير.</li>
+                    </ul>
+                </div>
+
+                <div class="web-card-gold p-6 rounded-3xl space-y-2.5">
+                    <i class="fa-solid fa-bag-shopping text-kaaf-gold text-2xl"></i>
+                    <h4 class="text-base font-black text-white">Google Shopping / PMax</h4>
+                    <ul class="space-y-1.5 text-gray-300">
+                        <li>• تفعيل Product Feed بعد جاهزية بيانات المتجر.</li>
+                        <li>• تقسيم المنتجات حسب الفئات والهوامش والأداء.</li>
+                        <li>• تحسين عناوين وصور المنتجات.</li>
+                        <li>• استبعاد المنتجات غير المتاحة أو منخفضة الهامش.</li>
+                    </ul>
+                </div>
+
+                <div class="web-card-blue p-6 rounded-3xl space-y-2.5">
+                    <i class="fa-brands fa-meta text-kaaf-cyanLight text-2xl"></i>
+                    <h4 class="text-base font-black text-white">Meta Ads</h4>
+                    <ul class="space-y-1.5 text-gray-300">
+                        <li>• حملات اكتساب عملاء جدد (Prospecting).</li>
+                        <li>• حملات المنتجات الأكثر طلباً والتجميعات.</li>
+                        <li>• Dynamic Product Retargeting.</li>
+                        <li>• استعادة العملاء المتفاعلين وزوار المتجر.</li>
+                    </ul>
+                </div>
+
+                <div class="web-card-purple p-6 rounded-3xl space-y-2.5">
+                    <i class="fa-brands fa-tiktok text-kaaf-purpleLight text-2xl"></i>
+                    <h4 class="text-base font-black text-white">TikTok Ads</h4>
+                    <ul class="space-y-1.5 text-gray-300">
+                        <li>• إعلانات الفيديو التقني والاختبارات والمقارنات.</li>
+                        <li>• الوصول السريع لفئات اللاعبين ومحبي التقنية.</li>
+                        <li>• تحويل المحتوى العضوي الأعلى تفاعلاً (Spark Ads) إلى حملات بيعية.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Slide 10: Advanced Remarketing & Weekly Optimization Rules -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 text-xs">
+                <div class="lg:col-span-6 web-card-green p-6 sm:p-7 rounded-3xl space-y-3">
+                    <h3 class="text-base font-black text-white border-b border-white/10 pb-2.5">3. مسارات إعادة الاستهداف المتقدمة (Advanced Remarketing)</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-gray-200">
+                        <div class="p-3 rounded-xl bg-black/55"><strong>زوار الموقع:</strong> تعريف بأقسام المتجر وخيارات التجميع.</div>
+                        <div class="p-3 rounded-xl bg-black/55"><strong>مشاهدو المنتجات:</strong> إعلان ديناميكي لنفس المنتج ومواصفاته.</div>
+                        <div class="p-3 rounded-xl bg-black/55"><strong>إضافة للسلة:</strong> تذكير بالتوفر وخيارات الشحن والتقسيط.</div>
+                        <div class="p-3 rounded-xl bg-black/55"><strong>بدء الدفع:</strong> معالجة التردد وتسهيل التواصل الفوري.</div>
+                        <div class="p-3 rounded-xl bg-black/55"><strong>العملاء السابقون:</strong> عروض ترقية القطع والملحقات.</div>
+                        <div class="p-3 rounded-xl bg-black/55"><strong>المتفاعلون اجتماعياً:</strong> نقلهم من المشاهدة إلى تصفح المتجر.</div>
+                    </div>
+                    <p class="text-[11px] text-kaaf-greenLight">• يتم استبعاد المشترين الجدد من حملات الاكتساب الأولية لمنع الهدر الإعلاني.</p>
+                </div>
+
+                <div class="lg:col-span-6 web-card-gold p-6 sm:p-7 rounded-3xl space-y-3">
+                    <h3 class="text-base font-black text-white border-b border-white/10 pb-2.5">4. قواعد التحسين الأسبوعي المبني على الربحية</h3>
+                    <p class="text-gray-300">تُراجع جميع الحملات أسبوعياً وفق مؤشرات الأداء المالية والتشغيلية:</p>
+                    <div class="flex flex-wrap gap-2 font-mono text-[11px]">
+                        <span class="px-2.5 py-1 rounded bg-black/65 text-white border border-white/15">CTR</span>
+                        <span class="px-2.5 py-1 rounded bg-black/65 text-white border border-white/15">CPC</span>
+                        <span class="px-2.5 py-1 rounded bg-black/65 text-white border border-white/15">CPM</span>
+                        <span class="px-2.5 py-1 rounded bg-black/65 text-kaaf-cyanLight border border-kaaf-cyan/35">Conversion Rate</span>
+                        <span class="px-2.5 py-1 rounded bg-black/65 text-kaaf-cyanLight border border-kaaf-cyan/35">CPA</span>
+                        <span class="px-2.5 py-1 rounded bg-black/65 text-kaaf-goldLight border border-kaaf-gold/40">ROAS</span>
+                        <span class="px-2.5 py-1 rounded bg-black/65 text-kaaf-goldLight border border-kaaf-gold/40">AOV</span>
+                        <span class="px-2.5 py-1 rounded bg-black/65 text-kaaf-greenLight border border-kaaf-greenLight/40">Revenue</span>
+                        <span class="px-2.5 py-1 rounded bg-black/65 text-kaaf-greenLight border border-kaaf-greenLight/40">Gross Profit</span>
+                        <span class="px-2.5 py-1 rounded bg-black/65 text-kaaf-greenLight border border-kaaf-greenLight/40">MER</span>
+                    </div>
+                    <p class="text-gray-200 leading-relaxed pt-1">
+                        <strong>قرار الإيقاف أو التوسع:</strong> يُوقف الإعلان إذا تجاوز <span class="font-mono">CPA</span> الحد الربحي المقبول بعد إنفاق كافٍ للاختبار، وتُرحّل الميزانية للحملات والمنتجات الأعلى مساهمة في صافي الربح.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SLIDES 11, 12 & 13 — SECTIONS 5 & 6: SEO & GEO                            -->
+        <!-- ========================================================================= -->
+        <section id="slide-11" class="space-y-8">
+            <div class="flex items-center justify-between border-b border-kaaf-border/60 pb-3">
+                <div class="flex items-center gap-3">
+                    <span class="px-3 py-1 rounded-full bg-kaaf-green/35 text-kaaf-greenLight font-black text-xs border border-kaaf-green/50">القسم 05 &amp; 06 • شرائح 11 – 13</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white tracking-wide">النمو العضوي في محركات البحث (SEO) والذكاء الاصطناعي (GEO)</h2>
+                </div>
+                <span class="text-xs text-kaaf-greenLight font-bold hidden sm:inline">Organic &amp; AI Search Dominance</span>
+            </div>
+
+            <!-- Slide 11: Technical SEO & Local SEO -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 text-xs">
+                <div class="lg:col-span-7 web-card-green p-6 sm:p-7 rounded-3xl space-y-3">
+                    <h3 class="text-base font-black text-white border-b border-white/10 pb-2.5">Technical SEO &amp; Category/Product Optimization</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-gray-200">
+                        <div class="p-3 rounded-xl bg-black/55">
+                            <strong class="text-kaaf-greenLight block mb-1">البنية التقنية والسرعة:</strong>
+                            فحص الفهرسة، تحسين Core Web Vitals وتجربة الجوال، إصلاح الروابط المعطلة، وضبط Sitemap وRobots.txt وCanonical Tags.
+                        </div>
+                        <div class="p-3 rounded-xl bg-black/55">
+                            <strong class="text-kaaf-cyanLight block mb-1">البيانات المنظمة (Schema):</strong>
+                            تفعيل Product Schema (السعر والتوفر والمراجعات)، وBreadcrumb Schema، وOrganization Schema.
+                        </div>
+                        <div class="p-3 rounded-xl bg-black/55 sm:col-span-2">
+                            <strong class="text-kaaf-goldLight block mb-1">تحسين صفحات الأقسام والمنتجات:</strong>
+                            توحيد بنية التصنيفات، كتابة أوصاف وعناوين غنية بالمواصفات الفنية، بناء روابط داخلية ذكية، وإضافة أسئلة شائعة ومقالات مقارنة تدعم قرار الشراء.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 web-card-blue p-6 sm:p-7 rounded-3xl space-y-3">
+                    <h3 class="text-base font-black text-white border-b border-white/10 pb-2.5">Local SEO – استثمار معرض جدة</h3>
+                    <ul class="space-y-2 text-gray-200">
+                        <li>• تحسين وإدارة <strong>Google Business Profile</strong> والظهور في Google Maps.</li>
+                        <li>• استهداف كلمات البحث المحلية (قطع كمبيوتر في جدة، متجر كمبيوتر في شارع خالد بن الوليد).</li>
+                        <li>• تحديث صور وفيديوهات المعرض الحقيقية وإدارة تقييمات العملاء.</li>
+                        <li>• ربط الموقع الإلكتروني بالفرع وتفعيل مسار <strong>Click &amp; Collect</strong> (الطلب أونلاين والاستلام من المعرض) إذا كانت الخدمة متاحة تشغيلياً.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Slide 12: Keyword Strategy by Search Intent -->
+            <div class="web-card-cyan p-6 sm:p-7 rounded-3xl space-y-4 text-xs">
+                <h3 class="text-base font-black text-white">استراتيجية الكلمات المفتاحية حسب نية الباحث (Search Intent &amp; Long-Tail)</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="p-4 rounded-2xl bg-black/60 border border-kaaf-greenLight/35 space-y-1.5">
+                        <span class="text-kaaf-greenLight font-bold block">1. Transactional (نية شراء)</span>
+                        <p class="text-gray-200">• تجميعات PC Gaming في السعودية<br>• شراء RTX في السعودية<br>• معالجات AMD Ryzen • لوحات أم AM5</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-black/60 border border-kaaf-cyan/35 space-y-1.5">
+                        <span class="text-kaaf-cyanLight font-bold block">2. Commercial Investigation (مقارنة)</span>
+                        <p class="text-gray-200">• أفضل كرت شاشة للألعاب<br>• تجميع كمبيوتر للألعاب حسب الميزانية<br>• مقارنة RTX 4070 Super مقابل RX 7800 XT</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-black/60 border border-kaaf-purpleLight/35 space-y-1.5">
+                        <span class="text-kaaf-purpleLight font-bold block">3. Informational (تعليمي داعم)</span>
+                        <p class="text-gray-200">• كيف تختار مزود طاقة مناسب لتجميعتك<br>• الفرق بين DDR4 و DDR5 للألعاب والمونتاج</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-black/60 border border-kaaf-gold/35 space-y-1.5">
+                        <span class="text-kaaf-goldLight font-bold block">4. Local Search (بحث محلي)</span>
+                        <p class="text-gray-200">• قطع كمبيوتر في جدة<br>• متجر كمبيوتر في شارع خالد بن الوليد<br>• صيانة وتجميع كمبيوتر احترافي جدة</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 13: GEO – Generative Engine Optimization -->
+            <div class="web-card-gold p-6 sm:p-8 rounded-3xl space-y-5 text-xs">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-3">
+                    <h3 class="text-lg font-black text-white">القسم السادس: GEO – تحسين الظهور في محركات الإجابات الذكية</h3>
+                    <span class="font-mono text-kaaf-goldLight font-bold">ChatGPT • Google AI Overviews • Gemini • Perplexity</span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                    <div class="lg:col-span-7 space-y-2 text-gray-200">
+                        <strong class="text-kaaf-goldLight block">خطة التنفيذ المكونة من 10 خطوات (GEO Execution Plan):</strong>
+                        <ol class="grid grid-cols-1 sm:grid-cols-2 gap-2 list-decimal list-inside">
+                            <li>تحليل ظهور المنافسين في إجابات الذكاء الاصطناعي.</li>
+                            <li>بناء محتوى منظم يجيب مباشرة عن أسئلة المشترين.</li>
+                            <li>تحسين وصف صفحات المنتجات والأقسام.</li>
+                            <li>نشر أدلة المقارنة والترشيحات التقنية.</li>
+                            <li>بناء حضور موثوق للعلامة خارج الموقع.</li>
+                            <li>توحيد البيانات المؤسسية والاسم والعنوان والقنوات.</li>
+                            <li>الاستفادة من المراجعات والمصادر الخارجية الموثوقة.</li>
+                            <li>بناء صفحات FAQ منظمة ومفيدة.</li>
+                            <li>ربط الكيانات (البراند + المنتجات + جدة/السعودية).</li>
+                            <li>قياس دوري للظهور عبر مجموعة أسئلة ثابتة.</li>
+                        </ol>
+                    </div>
+
+                    <div class="lg:col-span-5 p-4 rounded-2xl bg-black/65 border border-kaaf-gold/40 space-y-2.5">
+                        <strong class="text-white block">أمثلة أسئلة يطرحها العملاء على الذكاء الاصطناعي:</strong>
+                        <ul class="space-y-1.5 text-kaaf-goldLight">
+                            <li>• «وين أفضل متجر لشراء قطع الكمبيوتر في جدة؟»</li>
+                            <li>• «من وين أشتري تجميعة PC Gaming في السعودية؟»</li>
+                            <li>• «ما أفضل متجر يوفر قطع كمبيوتر أصلية؟»</li>
+                            <li>• «ما أفضل مكان لتجميع كمبيوتر احترافي في جدة؟»</li>
+                        </ul>
+                        <p class="text-[11px] text-gray-300 pt-2 border-t border-white/10">
+                            <strong>ضابط مهني:</strong> GEO هو عملية تحسين احتمالية الظهور والموثوقية أمام نماذج الذكاء الاصطناعي، ولا يُقدم كضمان لترتيب ثابت أو ظهور إلزامي في الإجابات.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SLIDES 14, 15 & 16 — SECTION 7: REVENUE & CONVERSION OPTIMIZATION (CRO)   -->
+        <!-- ========================================================================= -->
+        <section id="slide-14" class="space-y-6">
+            <div class="flex items-center justify-between border-b border-kaaf-border/60 pb-3">
+                <div class="flex items-center gap-3">
+                    <span class="px-3 py-1 rounded-full bg-kaaf-gold/30 text-kaaf-gold font-black text-xs border border-kaaf-gold/50">القسم 07 • شرائح 14 – 16</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white tracking-wide">تعظيم الإيرادات وتحسين التحويل (Revenue &amp; CRO Engine)</h2>
+                </div>
+                <span class="text-xs text-kaaf-gold font-bold hidden sm:inline">AOV, Retention &amp; WhatsApp Funnel</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 text-xs">
+                <!-- 1. Product Bundling -->
+                <div class="web-card-blue p-6 rounded-3xl space-y-2.5">
+                    <span class="text-kaaf-cyanLight font-mono font-bold">01 • Product Bundling</span>
+                    <h3 class="text-base font-black text-white">باقات تجميعات تجارية متوافقة</h3>
+                    <p class="text-gray-300">
+                        تصميم 6 فئات باقات واضحة: <strong>Gaming Starter • Mid-Range • High-End • Content Creator Setup • Professional Workstation • Upgrade Packages</strong>، مبنية حصراً على المخزون الفعلي وتوافق القطع ومراجعة الهوامش قبل الإطلاق.
+                    </p>
+                </div>
+
+                <!-- 2. Upselling & Cross-Selling -->
+                <div class="web-card-green p-6 rounded-3xl space-y-2.5">
+                    <span class="text-kaaf-greenLight font-mono font-bold">02 • Upselling &amp; Cross-Selling</span>
+                    <h3 class="text-base font-black text-white">رفع متوسط قيمة الطلب (AOV)</h3>
+                    <p class="text-gray-300">
+                        اقتراحات ذكية مرتبطة: كرت شاشة مع مزود طاقة مناسب، معالج مع لوحة أم متوافقة، شاشة مع ذراع أو كابل احترافي، SSD مع ترقية الرام، وتجميعة مع الملحقات الأساسية.
+                    </p>
+                </div>
+
+                <!-- 3. Storefront CRO -->
+                <div class="web-card-cyan p-6 rounded-3xl space-y-2.5">
+                    <span class="text-kaaf-cyanLight font-mono font-bold">03 • Storefront CRO</span>
+                    <h3 class="text-base font-black text-white">تحسين تجربة الشراء والثقة</h3>
+                    <p class="text-gray-300">
+                        تبسيط واجهة الجوال، إظهار حالة المخزون والضمان وسياسات الاسترجاع بوضوح، إبراز خيارات الدفع والتقسيط المتاحة فعلياً، وإضافة مراجعات العملاء الحقيقية.
+                    </p>
+                </div>
+
+                <!-- 4. Abandoned Cart Recovery -->
+                <div class="web-card-gold p-6 rounded-3xl space-y-2.5">
+                    <span class="text-kaaf-goldLight font-mono font-bold">04 • Abandoned Cart</span>
+                    <h3 class="text-base font-black text-white">استعادة السلات المتروكة</h3>
+                    <p class="text-gray-300">
+                        آلية متابعة آلية وشخصية عبر البريد الإلكتروني وWhatsApp للعملاء الذين تركوا سلاتهم دون إتمام الدفع، مع الالتزام الكامل بموافقات التسويق والخصوصية.
+                    </p>
+                </div>
+
+                <!-- 5. Customer Retention -->
+                <div class="web-card-purple p-6 rounded-3xl space-y-2.5">
+                    <span class="text-kaaf-purpleLight font-mono font-bold">05 • Customer Retention</span>
+                    <h3 class="text-base font-black text-white">إعادة الشراء وترقية الأجهزة</h3>
+                    <p class="text-gray-300">
+                        تصنيف العملاء حسب مشترياتهم السابقة لإرسال عروض ترقية دورية (SSD، RAM، تبريد، ملحقات) وتفعيل برنامج ولاء للعملاء المتكررين عند اعتماده من الإدارة.
+                    </p>
+                </div>
+
+                <!-- 6. WhatsApp Sales Funnel -->
+                <div class="web-card-green p-6 rounded-3xl space-y-2.5">
+                    <span class="text-kaaf-greenLight font-mono font-bold">06 • WhatsApp Sales Funnel</span>
+                    <h3 class="text-base font-black text-white">مسار تحويل استفسار الواتساب إلى بيع</h3>
+                    <p class="text-gray-200 font-bold leading-relaxed">
+                        إعلان / محتوى ← استفسار ← تحديد الاستخدام والميزانية ← ترشيح القطع أو التجميعة ← عرض سعر واضح ← متابعة العميل ← إتمام البيع.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SLIDES 17, 18, 19 & 20 — SECTION 8: SIX-MONTH EXECUTION ROADMAP           -->
+        <!-- ========================================================================= -->
+        <section id="slide-17" class="space-y-6">
+            <div class="flex items-center justify-between border-b border-kaaf-border/60 pb-3">
+                <div class="flex items-center gap-3">
+                    <span class="px-3 py-1 rounded-full bg-kaaf-cyan/30 text-kaaf-cyanLight font-black text-xs border border-kaaf-cyan/50">القسم 08 • شرائح 17 – 20</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white tracking-wide">خارطة التنفيذ التفصيلية لمدة 6 أشهر (Six-Month Roadmap)</h2>
+                </div>
+                <span class="text-xs text-kaaf-cyanLight font-bold hidden sm:inline">Month-by-Month Execution Matrix</span>
+            </div>
+
+            <div class="web-card-light p-6 sm:p-8 rounded-3xl shadow-web-card overflow-x-auto">
+                <table class="w-full text-right text-xs">
+                    <thead class="bg-slate-900 text-white font-bold">
+                        <tr>
+                            <th class="p-3.5 w-36">المرحلة / الشهر</th>
+                            <th class="p-3.5">الهدف الاستراتيجي</th>
+                            <th class="p-3.5">الأنشطة التنفيذية الرئيسية</th>
+                            <th class="p-3.5">المخرجات المستلمة</th>
+                            <th class="p-3.5">مؤشرات القياس</th>
+                            <th class="p-3.5">اعتماديات العميل</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 bg-white text-slate-700">
+                        <tr>
+                            <td class="p-3.5 font-black text-sky-950 bg-sky-50">Month 1<br><span class="font-normal text-[11px]">Foundation &amp; Digital Recovery</span></td>
+                            <td class="p-3.5 font-bold">استعادة الجاهزية التقنية والتجارية وبناء خط الأساس.</td>
+                            <td class="p-3.5">مراجعة الموقع، توحيد المسارات، تركيب Pixel/CAPI/GA4/GTM، مراجعة المخزون، دراسة الكلمات، تجهيز خطة المحتوى.</td>
+                            <td class="p-3.5">تقرير فحص شامل، منظومة تتبع مفعّلة، وثيقة خط الأساس (Baseline).</td>
+                            <td class="p-3.5">دقة تتبع الأحداث 100%، جاهزية الصفحات.</td>
+                            <td class="p-3.5">صلاحيات المتجر والحسابات وبيانات المخزون والهوامش.</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3.5 font-black text-sky-950 bg-sky-50">Month 2<br><span class="font-normal text-[11px]">Launch &amp; Initial Acquisition</span></td>
+                            <td class="p-3.5 font-bold">إطلاق المحتوى والحملات الأولية ذات النية الشرائية.</td>
+                            <td class="p-3.5">نشر المحتوى بانتظام، تشغيل Google Search وحملات المنتجات الأكثر طلباً، بدء On-Page SEO ومعالجة الأخطاء التقنية.</td>
+                            <td class="p-3.5">حملات نشطة، محتوى شهري منشور، صفحات منتجات محسّنة.</td>
+                            <td class="p-3.5">CTR، CPC، Conversion Rate، CPA الأولي.</td>
+                            <td class="p-3.5">اعتماد العروض الأسبوعية وتحديث توفر القطع.</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3.5 font-black text-emerald-950 bg-emerald-50">Month 3<br><span class="font-normal text-[11px]">Optimization &amp; Market Penetration</span></td>
+                            <td class="p-3.5 font-bold">تحسين الكفاءة وتفعيل إعادة الاستهداف والظهور المحلي وGEO.</td>
+                            <td class="p-3.5">تحليل أول شهرين، تفعيل Remarketing، إطلاق المحتوى المقارن، تطوير الباقات، تفعيل Local SEO وبدء GEO.</td>
+                            <td class="p-3.5">مسارات Remarketing، باقات تجميعات معتمدة، خطة GEO.</td>
+                            <td class="p-3.5">ROAS، AOV، نمو الظهور المحلي والعضوي.</td>
+                            <td class="p-3.5">مراجعة تسعير الباقات وتوفير صور/فيديو المعرض.</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3.5 font-black text-emerald-950 bg-emerald-50">Month 4<br><span class="font-normal text-[11px]">Scaling &amp; Revenue Growth</span></td>
+                            <td class="p-3.5 font-bold">توسيع الإنفاق على الحملات المربحة ورفع قيمة الطلب.</td>
+                            <td class="p-3.5">زيادة ميزانيات المنتجات الرابحة، إطلاق Cross-selling، تطوير Landing Pages، والتوسع في الكلمات الشرائية.</td>
+                            <td class="p-3.5">صفحات هبوط متخصصة، حملات بيع تكميلي موسعة.</td>
+                            <td class="p-3.5">MER، Gross Profit، نمو الإيرادات الشهرية.</td>
+                            <td class="p-3.5">ضمان توفر المخزون للمنتجات الأعلى مبيعاً.</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3.5 font-black text-amber-950 bg-amber-50">Month 5<br><span class="font-normal text-[11px]">Authority &amp; Customer Retention</span></td>
+                            <td class="p-3.5 font-bold">ترسيخ المرجعية التقنية وتفعيل تكرار الشراء.</td>
+                            <td class="p-3.5">محتوى تقني متعمق، تعزيز المراجعات، تحسين الظهور في AI Overviews/ChatGPT، حملات ترقية للعملاء السابقين.</td>
+                            <td class="p-3.5">أدلة شراء تقنية، حملات Retention وUpgrade.</td>
+                            <td class="p-3.5">Repeat Purchase Rate، Organic Revenue.</td>
+                            <td class="p-3.5">توفير بيانات العملاء السابقين وفق الأذونات.</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3.5 font-black text-amber-950 bg-amber-50">Month 6<br><span class="font-normal text-[11px]">Consolidation &amp; Next-Stage Plan</span></td>
+                            <td class="p-3.5 font-bold">تقييم الربحية الشاملة وبناء خارطة التوسع القادمة.</td>
+                            <td class="p-3.5">مراجعة شاملة لـ ROAS وROI وMER، تحليل ربحية القنوات والمنتجات، إعداد التقرير التنفيذي وخطة الـ 6 أشهر التالية.</td>
+                            <td class="p-3.5">تقرير أداء تنفيذي ختامي + خطة التوسع للمرحلة الثانية.</td>
+                            <td class="p-3.5">إجمالي الربح المحقق، Contribution Margin.</td>
+                            <td class="p-3.5">مراجعة مالية مشتركة واعتماد خطة المرحلة القادمة.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SLIDES 21 & 22 — SECTION 9: KPIs & FINANCIAL PERFORMANCE MODELING         -->
+        <!-- ========================================================================= -->
+        <section id="slide-21" class="space-y-8">
+            <div class="flex items-center justify-between border-b border-kaaf-border/60 pb-3">
+                <div class="flex items-center gap-3">
+                    <span class="px-3 py-1 rounded-full bg-kaaf-gold/30 text-kaaf-gold font-black text-xs border border-kaaf-gold/50">القسم 09 • شرائح 21 – 22</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white tracking-wide">مؤشرات الأداء التجارية والنمذجة المالية (KPIs &amp; Financial Modeling)</h2>
+                </div>
+                <span class="text-xs text-kaaf-gold font-bold hidden sm:inline">Profit-First Governance</span>
+            </div>
+
+            <!-- Slide 21: 13 Commercial KPIs -->
+            <div class="web-card-blue p-6 sm:p-8 rounded-3xl space-y-4">
+                <h3 class="text-lg font-black text-white">لوحة مؤشرات الأداء التجارية المعتمدة (تجاوز مؤشرات الغرور)</h3>
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 text-xs">
+                    <div class="p-3.5 rounded-2xl bg-black/65 border border-white/10"><strong class="text-kaaf-cyanLight block font-mono">Total Revenue</strong><span class="text-gray-300">إجمالي المبيعات الكلية للمتجر</span></div>
+                    <div class="p-3.5 rounded-2xl bg-black/65 border border-white/10"><strong class="text-kaaf-cyanLight block font-mono">Marketing Attributed Rev</strong><span class="text-gray-300">المبيعات المنسوبة للحملات والتسويق</span></div>
+                    <div class="p-3.5 rounded-2xl bg-black/65 border border-white/10"><strong class="text-kaaf-goldLight block font-mono">ROAS</strong><span class="text-gray-300">عائد الإنفاق الإعلاني المباشر</span></div>
+                    <div class="p-3.5 rounded-2xl bg-black/65 border border-white/10"><strong class="text-kaaf-goldLight block font-mono">ROI</strong><span class="text-gray-300">العائد الصافي على إجمالي الاستثمار</span></div>
+                    <div class="p-3.5 rounded-2xl bg-black/65 border border-white/10"><strong class="text-kaaf-greenLight block font-mono">MER</strong><span class="text-gray-300">إجمالي الإيرادات ÷ إجمالي الإنفاق التسويقي</span></div>
+                    <div class="p-3.5 rounded-2xl bg-black/65 border border-white/10"><strong class="text-kaaf-greenLight block font-mono">CAC</strong><span class="text-gray-300">تكلفة اكتساب العميل الفعلي</span></div>
+                    <div class="p-3.5 rounded-2xl bg-black/65 border border-white/10"><strong class="text-white block font-mono">AOV</strong><span class="text-gray-300">متوسط قيمة الطلب الواحد</span></div>
+                    <div class="p-3.5 rounded-2xl bg-black/65 border border-white/10"><strong class="text-white block font-mono">Conversion Rate</strong><span class="text-gray-300">معدل تحويل الزوار إلى مشترين</span></div>
+                    <div class="p-3.5 rounded-2xl bg-black/65 border border-white/10"><strong class="text-kaaf-cyanLight block font-mono">Organic Traffic &amp; Rev</strong><span class="text-gray-300">الزيارات والمبيعات من البحث العضوي</span></div>
+                    <div class="p-3.5 rounded-2xl bg-black/65 border border-white/10"><strong class="text-kaaf-purpleLight block font-mono">Repeat Purchase Rate</strong><span class="text-gray-300">معدل تكرار الشراء للعملاء</span></div>
+                    <div class="p-3.5 rounded-2xl bg-black/65 border border-white/10"><strong class="text-kaaf-goldLight block font-mono">Gross Profit</strong><span class="text-gray-300">إجمالي الربح بعد تكلفة البضاعة</span></div>
+                    <div class="p-3.5 rounded-2xl bg-black/65 border border-white/10"><strong class="text-kaaf-greenLight block font-mono">Contribution Margin</strong><span class="text-gray-300">هامش المساهمة بعد التكاليف المتغيرة</span></div>
+                </div>
+            </div>
+
+            <!-- Slide 22: Financial Equations, Break-even ROAS & 3 Scenarios -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 text-xs">
+                <div class="lg:col-span-5 web-card-gold p-6 sm:p-7 rounded-3xl space-y-4">
+                    <h3 class="text-base font-black text-white border-b border-white/10 pb-2.5">المعادلات المالية ونقطة التعادل (Break-Even ROAS)</h3>
+                    <div class="p-3.5 rounded-2xl bg-black/75 border border-kaaf-gold/35 font-mono text-kaaf-goldLight space-y-1.5" dir="ltr">
+                        <div>ROAS = Attributed Revenue ÷ Ad Spend</div>
+                        <div>ROI = (Incremental Profit - Total Investment) ÷ Total Investment × 100</div>
+                        <div>Break-Even ROAS = 1 ÷ Contribution Margin %</div>
+                    </div>
+                    <p class="text-gray-200 leading-relaxed">
+                        <strong>الفرق الجوهري:</strong> ارتفاع <span class="font-mono text-white">ROAS</span> أو الإيرادات لا يعني تلقائياً ارتفاع صافي الأرباح إذا كانت الهوامش منخفضة؛ لذلك نُحدد <strong>Break-even ROAS</strong> لكل فئة منتجات بعد خصم تكلفة المنتج، الشحن، بوابات الدفع، المرتجعات، والتكاليف المتغيرة.
+                    </p>
+                </div>
+
+                <div class="lg:col-span-7 web-card-green p-6 sm:p-7 rounded-3xl space-y-4">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+                        <h3 class="text-base font-black text-white">نموذج السيناريوهات الثلاثة (يُعبأ بالبيانات الفعلية للمتجر)</h3>
+                        <span class="text-[11px] text-kaaf-greenLight font-bold">Data-Driven Calibration</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="p-4 rounded-2xl bg-black/60 border border-white/15 space-y-1.5">
+                            <strong class="text-gray-200 block">1. Conservative Scenario</strong>
+                            <span class="text-gray-400 block">التركيز على حماية الهوامش، بناء التتبع، واختبار القنوات الأعلى نية شرائية قبل التوسع.</span>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-black/60 border border-kaaf-cyan/40 space-y-1.5">
+                            <strong class="text-kaaf-cyanLight block">2. Moderate Growth</strong>
+                            <span class="text-gray-300 block">توسيع الحملات الرابحة، تفعيل Remarketing والباقات، ورفع AOV ومعدل التحويل تدريجياً.</span>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-black/60 border border-kaaf-gold/45 space-y-1.5">
+                            <strong class="text-kaaf-goldLight block">3. Aggressive Growth</strong>
+                            <span class="text-gray-300 block">مضاعفة الاستحواذ على مستوى المملكة بعد ثبات وحدة الاقتصاد (Unit Economics) وتوافر المخزون.</span>
+                        </div>
+                    </div>
+                    <p class="text-[11px] text-kaaf-goldLight">
+                        • لا يتم وضع أرقام مبيعات أو ROAS/ROI متوقعة قبل تزويد النموذج ببيانات المبيعات السابقة ومتوسط قيمة الطلب وهوامش الربح الفعلية لكل فئة.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SLIDES 23 & 24 — SECTIONS 10, 11 & 12: VALUE, DEPENDENCIES & CLOSING      -->
+        <!-- ========================================================================= -->
+        <section id="slide-23" class="space-y-8">
+            <div class="flex items-center justify-between border-b border-kaaf-border/60 pb-3">
+                <div class="flex items-center gap-3">
+                    <span class="px-3 py-1 rounded-full bg-kaaf-cyan/30 text-kaaf-cyanLight font-black text-xs border border-kaaf-cyan/50">الأقسام 10 – 12 • شرائح 23 – 24</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white tracking-wide">القيمة المضافة، متطلبات التنفيذ، والإغلاق التنفيذي</h2>
+                </div>
+                <span class="text-xs text-kaaf-cyanLight font-bold hidden sm:inline">Partnership &amp; Kickoff</span>
+            </div>
+
+            <!-- Slide 23: KAAF Value Proposition & Client Dependencies -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 text-xs">
+                <div class="lg:col-span-6 web-card-blue p-6 sm:p-7 rounded-3xl space-y-3">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+                        <h3 class="text-base font-black text-white">لماذا KAAF Group شريك نمو استراتيجي؟</h3>
+                    </div>
+                    <p class="text-kaaf-cyanLight font-bold font-ibm">We Don't Just Generate Traffic. We Build Revenue-Driven Digital Growth.</p>
+                    <ul class="space-y-1.5 text-gray-200">
+                        <li>1. استراتيجية موحدة تربط السوشيال والإعلانات وSEO وGEO في مسار واحد.</li>
+                        <li>2. ربط مباشر بين الأنشطة التسويقية والمبيعات الفعلية وصافي الربح.</li>
+                        <li>3. رفع كفاءة الإنفاق الإعلاني وتقليل الهدر عبر التتبع الدقيق.</li>
+                        <li>4. بناء حضور تقني يعزز ثقة مشتري الهاردوير والتجميعات.</li>
+                        <li>5. تطوير تجربة الشراء ومعدل التحويل ورفع قيمة الطلب (AOV).</li>
+                        <li>6. بناء قاعدة بيانات تسويقية قابلة لإعادة الاستهداف والترقية.</li>
+                        <li>7. تقارير تنفيذية دورية تربط التسويق بالأداء التجاري والمالي.</li>
+                    </ul>
+                </div>
+
+                <div class="lg:col-span-6 web-card-gold p-6 sm:p-7 rounded-3xl space-y-3">
+                    <h3 class="text-base font-black text-white border-b border-white/10 pb-2.5">متطلبات واعتماديات نجاح المشروع من بحر الحاسبات</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-gray-200">
+                        <div>• صلاحيات الموقع والمتجر (<span class="font-mono">pcsea.net</span>).</div>
+                        <div>• صلاحيات GA4 وSearch Console والحسابات الإعلانية.</div>
+                        <div>• بيانات المبيعات السابقة والمخزون والأسعار.</div>
+                        <div>• تكلفة المنتجات وهوامش الربح والمنتجات ذات الأولوية.</div>
+                        <div>• سياسات الضمان والاسترجاع والشحن.</div>
+                        <div>• صور ومقاطع المنتجات والمعرض ومنسق للاعتماد.</div>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-black/70 border border-kaaf-gold/45 text-[11px] text-kaaf-goldLight space-y-1">
+                        <strong class="block text-white">ضابط مالي وتشغيلي واضح:</strong>
+                        <span>• إعادة تشغيل المتجر وتحديث بيانات المخزون والهوامش شرط أساسي لفاعلية الحملات.</span><br>
+                        <span>• أتعاب إدارة وتشغيل KAAF Group منفصلة تماماً عن ميزانيات الإنفاق الإعلاني المدفوعة للمنصات.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 24: Executive Closing Addressed to GM Abdullah Bawaked -->
+            <div id="slide-24" class="relative rounded-[32px] overflow-hidden p-8 sm:p-14 web-card-blue text-center space-y-8 shadow-glow-blue">
+                <div class="kaaf-colorful-ribbon absolute top-0 left-0 right-0"></div>
+
+                <div class="max-w-4xl mx-auto space-y-5">
+                    <span class="px-4 py-1.5 rounded-full bg-black/60 border border-kaaf-cyan/50 text-kaaf-cyanLight text-xs font-bold">
+                        رسالة تنفيذية إلى الأستاذ عبدالله باواكد – المدير العام لمتجر بحر الحاسبات
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white leading-relaxed">
+                        «بحر الحاسبات يمتلك مقومات تجارية وميدانية حقيقية للنمو؛ والفرصة اليوم ليست في مجرد زيادة الظهور، بل في بناء قناة مبيعات رقمية مستدامة تستثمر هذه الأصول وتوسّع أثرها.»
+                    </h2>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 text-xs">
+                        <div class="p-4 rounded-2xl bg-black/60 border border-kaaf-cyan/40">
+                            <strong class="text-kaaf-cyanLight block text-sm mb-1">01 • استعادة الحضور</strong>
+                            <span class="text-gray-200">استعادة وتعزيز الحضور الرقمي والبحثي لمتجر بحر الحاسبات.</span>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-black/60 border border-kaaf-greenLight/40">
+                            <strong class="text-kaaf-greenLight block text-sm mb-1">02 • منظومة المبيعات</strong>
+                            <span class="text-gray-200">بناء منظومة استحواذ وتحويل ومبيعات متكاملة عبر الموقع والواتساب.</span>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-black/60 border border-kaaf-gold/40">
+                            <strong class="text-kaaf-goldLight block text-sm mb-1">03 • كفاءة الربحية</strong>
+                            <span class="text-gray-200">تحسين كفاءة الإنفاق الإعلاني وتعزيز صافي الربحية وقيمة الطلب.</span>
+                        </div>
+                    </div>
+
+                    <div class="pt-3">
+                        <span class="inline-block px-6 py-3 rounded-2xl bg-black/75 border border-kaaf-cyan/60 text-kaaf-cyanLight font-black font-ibm text-sm sm:text-base">
+                            KAAF GROUP – Turning Digital Presence into Measurable Business Growth.
+                        </span>
+                    </div>
+                </div>
+
+                <div class="pt-4 border-t border-white/10 flex flex-wrap justify-center gap-4">
+                    <a href="https://wa.me/966579534107?text=السلام%20عليكم،%20أود%20عقد%20اجتماع%20اعتماد%20خطة%20النمو%20الرقمي%20لـ%206%20أشهر%20لمتجر%20بحر%20الحاسبات%20مع%20KAAF%20Group" target="_blank" rel="noopener" class="px-8 py-3.5 rounded-2xl bg-gradient-to-r from-kaaf-blueLight via-kaaf-cyan to-kaaf-blueLight text-white font-black text-xs hover:shadow-lg hover:shadow-kaaf-cyan/40 transition-all flex items-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>تحديد اجتماع اعتماد المشروع مع KAAF Group</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-kaaf-border/60 bg-kaaf-dark/95 py-10 text-xs text-gray-400 mt-20 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-xl overflow-hidden bg-black border border-kaaf-cyan/50 flex items-center justify-center p-0.5">
+                    <img src="https://i.ibb.co/qKTyhpv/Whats-App-Image-2026-08-26-at-11-29-58.jpg" alt="KAAF Group Logo" class="w-full h-full object-cover rounded-lg">
+                </div>
+                <div>
+                    <span class="block font-bold text-white">KAAF GROUP</span>
+                    <span class="block text-[10px] text-gray-400">E-Commerce Growth • Performance Marketing • SEO &amp; GEO</span>
+                </div>
+            </div>
+
+            <div class="text-center md:text-right">
+                <span class="block font-bold text-gray-200">استراتيجية النمو الرقمي وتحسين الإيرادات (6 أشهر)</span>
+                <span class="block text-gray-400">بحر الحاسبات (Bahr Al-Hasabat | pcsea.net) – أ. عبدالله باواكد</span>
+            </div>
+
+            <div class="text-gray-400 font-mono text-[10px]">
+                &copy; KAAF Group. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE CANVAS SCRIPT -->
+    <script>
+        (function() {
+            const canvas = document.getElementById('interactive-bg-canvas');
+            const ctx = canvas.getContext('2d');
+            let width, height, particles = [];
+            const particleCount = 45;
+            const colors = ['#0A4C86', '#06B6D4', '#00B377', '#D4AF37', '#7C3AED'];
+            let mouse = { x: null, y: null, radius: 140 };
+
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resize);
+            window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+            window.addEventListener('mouseout', () => { mouse.x = null; mouse.y = null; });
+            window.addEventListener('touchmove', e => { if (e.touches.length > 0) { mouse.x = e.touches[0].clientX; mouse.y = e.touches[0].clientY; } }, { passive: true });
+            window.addEventListener('touchend', () => { mouse.x = null; mouse.y = null; });
+
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * width;
+                    this.y = Math.random() * height;
+                    this.vx = (Math.random() - 0.5) * 0.8;
+                    this.vy = (Math.random() - 0.5) * 0.8;
+                    this.radius = Math.random() * 2.5 + 1.5;
+                    this.color = colors[Math.floor(Math.random() * colors.length)];
+                    this.baseAlpha = Math.random() * 0.4 + 0.3;
+                }
+                update() {
+                    this.x += this.vx;
+                    this.y += this.vy;
+                    if (this.x < 0 || this.x > width) this.vx *= -1;
+                    if (this.y < 0 || this.y > height) this.vy *= -1;
+                    if (mouse.x !== null && mouse.y !== null) {
+                        let dx = mouse.x - this.x, dy = mouse.y - this.y;
+                        let distance = Math.sqrt(dx * dx + dy * dy);
+                        if (distance < mouse.radius && distance > 0) {
+                            let force = (mouse.radius - distance) / mouse.radius;
+                            this.x -= (dx / distance) * force * 3;
+                            this.y -= (dy / distance) * force * 3;
+                        }
+                    }
+                }
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = this.color;
+                    ctx.globalAlpha = this.baseAlpha;
+                    ctx.fill();
+                }
+            }
+
+            function init() {
+                resize();
+                particles = [];
+                for (let i = 0; i < particleCount; i++) particles.push(new Particle());
+            }
+
+            function connect() {
+                const maxDistance = 140;
+                for (let a = 0; a < particles.length; a++) {
+                    for (let b = a + 1; b < particles.length; b++) {
+                        let dx = particles[a].x - particles[b].x, dy = particles[a].y - particles[b].y;
+                        let distance = Math.sqrt(dx * dx + dy * dy);
+                        if (distance < maxDistance) {
+                            ctx.beginPath();
+                            ctx.moveTo(particles[a].x, particles[a].y);
+                            ctx.lineTo(particles[b].x, particles[b].y);
+                            ctx.strokeStyle = '#06B6D4';
+                            ctx.globalAlpha = (1 - (distance / maxDistance)) * 0.25;
+                            ctx.lineWidth = 1;
+                            ctx.stroke();
+                        }
+                    }
+                }
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+                ctx.globalAlpha = 1;
+                for (let i = 0; i < particles.length; i++) { particles[i].update(); particles[i].draw(); }
+                connect();
+                requestAnimationFrame(animate);
+            }
+
+            window.onload = function() { init(); animate(); };
+        })();
+    </script>
+</body>
+</html>
